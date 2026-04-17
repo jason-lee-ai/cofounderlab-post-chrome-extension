@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "CofoundersLab Feed Bot",
+  "version": "0.1.0",
+  "description": "Post a job to the CofoundersLab feed from a Chrome extension popup.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "alarms",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://*.cofounderslab.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Post to CofoundersLab"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.cofounderslab.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
